@@ -40,31 +40,37 @@ function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, 
 }
 
 function refreshSettings(settings) {
-    var select_single = document.getElementById('select_single');
-    var text_demo = document.getElementById('text_demo');
-
+    var ChatMessage = document.getElementById('ChatMessage');
     if (settings) {
-        select_single.value = settings.selectedValue;
-        text_demo.value = settings.textDemoValue;
+        ChatMessage.value = settings.ChatMessage;
     }
-
-    select_single.disabled = false;
-    text_demo.disabled = false;
+    ChatMessage.disabled = false;
 }
 
 function updateSettings() {
-    var select_single = document.getElementById('select_single');
-    var text_demo = document.getElementById('text_demo');
+    var ChatMessage = document.getElementById('ChatMessage');
 
     var setSettings = {};
     setSettings.event = 'setSettings';
     setSettings.context = uuid;
     setSettings.payload = {};
-    setSettings.payload.selectedValue = select_single.value;
-    setSettings.payload.textDemoValue = text_demo.value;
+    setSettings.payload.ChatMessage = ChatMessage.value;
 
     websocket.send(JSON.stringify(setSettings));
 }
+
+function updateGlobalSettings() {
+    var BotToken = document.getElementById('BotToken');
+
+    var setGlobalSettings = {};
+    setGlobalSettings.event = 'setGlobalSettings';
+    setGlobalSettings.context = uuid;
+    setGlobalSettings.payload = {};
+    setGlobalSettings.payload.BotToken = BotToken.value;
+
+    websocket.send(JSON.stringify(setGlobalSettings));
+}
+
 
 if (!isQT) {
     document.addEventListener('DOMContentLoaded', function () {

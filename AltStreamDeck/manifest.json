@@ -1,0 +1,43 @@
+{
+  "Actions": [
+    {
+      "Icon": "Images/icon",
+      "Name": "Send Chat",
+      "States": [
+        {
+          "Image": "Images/AltStreamLogo",
+          "TitleAlignment": "middle",
+          "FontSize": "17"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Test message",
+      "UUID": "uk.lum.altstreamdeck.sendchat",
+      "PropertyInspectorPath": "PropertyInspector/AltStream/Index.html"
+    }
+  ],
+  "Author": "LumKitty",
+  "Description": "AltStream support",
+  "Name": "AltStreamDeck",
+  "Icon": "Images/AltStreamLogo",
+  "URL": "https://lum.uk",
+  "Version": "0.1",
+  "CodePath": "AltStreamDeck.exe",
+  "Category": "AltStreamDeck (LumKitty)",
+  "CategoryIcon": "Images/categoryIcon",
+  "SDKVersion":  2,
+  "Software": {
+    "MinimumVersion": "4.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "ApplicationsToMonitor": {
+    "windows": [
+      "notepad.exe"
+    ]
+  }
+}
