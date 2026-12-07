@@ -34,7 +34,10 @@ namespace AltStreamDeck {
                     Log($"Password found, upgrading authentication {Password.Length}");
                     string Result = await AltApiClient.AuthenticateAsync(ChannelName, Password);
                     Log(Result.Length.ToString());
+                    await AltApiClient.GetStreamKeyAsync();
                 }
+
+                Log($"Connected as {Newtonsoft.Json.JsonConvert.SerializeObject(AltApiClient.Session.ToString())}");
 
                 Log($"Connecting to {ChannelName}");
                 AltEventClient = new EventSubClient(ChannelName, BotToken);

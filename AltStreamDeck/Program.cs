@@ -144,7 +144,7 @@ namespace TestPlugin {
 
         private static async void Connection_OnDidReceiveSettings(object sender, StreamDeckEventReceivedEventArgs<DidReceiveSettingsEvent> e) {
             try {
-                
+                /*
                 switch (e.Event.Action) {
                     case "uk.lum.altstreamdeck.setgame":
                         Log(Newtonsoft.Json.JsonConvert.SerializeObject(e.Event.Payload));
@@ -162,6 +162,7 @@ namespace TestPlugin {
                         }
                         break;
                 }
+                */
             } catch (Exception Ex) {
                 Log("ERROR: " + Ex.ToString());
             }
@@ -181,12 +182,18 @@ namespace TestPlugin {
                     case "uk.lum.altstreamdeck.setgame":
                         
                         Log(Newtonsoft.Json.JsonConvert.SerializeObject(e.Event.Payload));
-                        string StreamTitle = e.Event.Payload.Settings["StreamTitle"].ToString();
-                        string GameID      = e.Event.Payload.Settings["GameID"].ToString();
+                        string StreamTitle = "";
+                        string GameID      = "";
                         int intGameID;
+
+                        JToken Temp;
+                        if (e.Event.Payload.Settings.TryGetValue("StreamTitle",out Temp)) { StreamTitle = Temp.ToString(); }
+                        if (e.Event.Payload.Settings.TryGetValue("GameID",     out Temp)) { GameID      = Temp.ToString(); }
+                        
                         if (!String.IsNullOrEmpty(StreamTitle)) {
                             Log($"Setting stream title to {StreamTitle}");
-                            await AltApiClient.ChangeStreamTitleAsync(StreamTitle); 
+                            bool Result = await AltApiClient.ChangeStreamTitleAsync(StreamTitle);
+                            Log(Result.ToString());
                         }
                         if (!String.IsNullOrEmpty(GameID) && int.TryParse(GameID, out intGameID)) {
                             bool Adult = false;
