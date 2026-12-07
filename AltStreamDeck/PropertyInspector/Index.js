@@ -21,6 +21,12 @@ function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, 
         };
 
         websocket.send(JSON.stringify(register));
+
+        var getGlobalSettings = {};
+        getGlobalSettings.event = 'getGlobalSettings';
+        getGlobalSettings.context = uuid;
+        websocket.send(JSON.stringify(getGlobalSettings));
+
     };
 
     websocket.onmessage = function (evt) {
@@ -29,6 +35,9 @@ function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, 
         switch (jsonObj.event) {
             case 'didReceiveSettings':
                 refreshSettings(jsonObj.payload.settings);
+                break;
+            case 'didReceiveGlobalSettings':
+                refreshGlobalSettings(jsonObj.payload.settings);
                 break;
             case 'propertyInspectorDidDisappear':
                 updateSettings();
@@ -39,26 +48,44 @@ function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, 
     };
 }
 
+function iframeRef(frameRef) {
+    return frameRef.contentWindow
+        ? frameRef.contentWindow.document
+        : frameRef.contentDocument
+}
+
+function reconnect() {
+    var sendToPlugin = {};
+    sendToPlugin.event = 'sendToPlugin';
+    sendToPlugin.context = uuid;
+    sendToPlugin.payload = {
+        action: 'reconnect'
+    };
+    websocket.send(JSON.stringify(sendToPlugin));
+}
+
+function refreshGlobalSettings(settings) {
+    if (settings) {
+        var globalSettingsIframe = iframeRef(document.getElementById('global-settings'))
+
+        globalSettingsIframe.getElementById('BotToken').value = settings.BotToken;
+        globalSettingsIframe.getElementById('StreamPwd').value = settings.StreamPwd;
+        globalSettingsIframe.getElementById('ConnectionStatus').innerText = settings.ConnectionStatus;
+    }
+}
+
 function updateGlobalSettings() {
+    var globalSettingsIframe = iframeRef(document.getElementById('global-settings'))
+
     var setGlobalSettings = {};
     setGlobalSettings.event = 'setGlobalSettings';
     setGlobalSettings.context = uuid;
     setGlobalSettings.payload = {};
-    setGlobalSettings.payload.BotToken = document.getElementById('BotToken').value;
-    setGlobalSettings.payload.StreamPwd = document.getElementById('StreamPwd').value;
+    setGlobalSettings.payload.BotToken = globalSettingsIframe.getElementById('BotToken').value;
+    setGlobalSettings.payload.StreamPwd = globalSettingsIframe.getElementById('StreamPwd').value;
+    setGlobalSettings.payload.ConnectionStatus = globalSettingsIframe.getElementById('ConnectionStatus').innerText;
     websocket.send(JSON.stringify(setGlobalSettings));
 }
-
-function updateGlobalSettingsPassword() {
-    var setGlobalSettings = {};
-    setGlobalSettings.event = 'setGlobalSettings';
-    setGlobalSettings.context = uuid;
-    setGlobalSettings.payload = {};
-    setGlobalSettings.payload.Password = null;
-    setGlobalSettings.payload.StreamPwd = document.getElementById('StreamPwd').value;
-    websocket.send(JSON.stringify(setGlobalSettings));
-}
-
 
 if (!isQT) {
     document.addEventListener('DOMContentLoaded', function () {

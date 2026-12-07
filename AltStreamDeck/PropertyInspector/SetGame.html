@@ -31,6 +31,17 @@
 
             websocket.send(JSON.stringify(setSettings));
         }
+
+        function getGame() {
+            var sendToPlugin = {};
+            sendToPlugin.event = 'sendToPlugin';
+            sendToPlugin.context = uuid;
+            sendToPlugin.payload = {
+                action: 'getGame'
+            };
+            websocket.send(JSON.stringify(sendToPlugin));
+        }
+
     </script>
 </head>
 <body>
@@ -42,6 +53,7 @@
     <div class="sdpi-item">
         <div class="sdpi-item-label">Game ID</div>
         <input class="sdpi-item-value" id="GameID" value="" placeholder="" oninput="updateSettings()">
+        <input type="button" class="sdpi-button" id="GetGame" value="Get Current" onclick="getGame()">
     </div>
 
     <div class="sdpi-item">
@@ -74,23 +86,7 @@
 
     </div>
 
-    <div class="sdpi-item">
-        <div class="sdpi-heading">Global Settings</div>
-    </div>
-
-    <div class="sdpi-item">
-        <div class="sdpi-item-label">Bot Token</div>
-        <input type="password" class="sdpi-item-value" id="BotToken" value="" placeholder="" oninput="updateGlobalSettings()">
-    </div>
-
-    <div class="sdpi-item">
-        <div class="sdpi-item-label">Password</div>
-        <input type="password" class="sdpi-item-value" id="StreamPwd" value="" placeholder="" oninput="updateGlobalSettings()">
-    </div>
-
-    <div class="sdpi-item">
-        <div class="body">Known bug: Bot Token and Password must be set at the same time. If you set one, please re-set the other, otherwise the other will be lost</div>
-    </div>
+    <iframe src="GlobalSettings.html" id="global-settings" title="Global Settings" style="border: 0; width: 100%;" ></iframe>
 
     <script src="Index.js"></script>
 </body>

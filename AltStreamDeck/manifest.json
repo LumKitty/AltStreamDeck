@@ -7,7 +7,7 @@
         {
           "Image": "Images/AltStreamLogo.png",
           "TitleAlignment": "middle",
-          "FontSize": "17"
+          "FontSize": "12"
         }
       ],
       "SupportedInMultiActions": false,
@@ -22,7 +22,7 @@
         {
           "Image": "Images/AltStreamLogo.png",
           "TitleAlignment": "middle",
-          "FontSize": "17"
+          "FontSize": "12"
         }
       ],
       "SupportedInMultiActions": false,
@@ -37,13 +37,13 @@
         {
           "Image": "Images/AltStreamLogo.png",
           "TitleAlignment": "middle",
-          "FontSize": "17"
+          "FontSize": "12"
         }
       ],
       "SupportedInMultiActions": false,
       "Tooltip": "Shoutout the last person who raided your channel",
       "UUID": "uk.lum.altstreamdeck.shoutoutraider",
-      "PropertyInspectorPath": "PropertyInspector/Defaults.html"
+      "PropertyInspectorPath": "PropertyInspector/Default.html"
     }
   ],
   "Author": "LumKitty",
@@ -51,7 +51,7 @@
   "Name": "AltStreamDeck",
   "Icon": "Images/AltStreamLogo",
   "URL": "https://lum.uk",
-  "Version": "0.1",
+  "Version": "0.2.0",
   "CodePath": "AltStreamDeck.exe",
   "Category": "AltStreamDeck (LumKitty)",
   "CategoryIcon": "Images/categoryIcon",
