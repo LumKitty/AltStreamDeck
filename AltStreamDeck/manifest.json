@@ -5,15 +5,45 @@
       "Name": "Send Chat",
       "States": [
         {
-          "Image": "Images/AltStreamLogo",
+          "Image": "Images/AltStreamLogo.png",
           "TitleAlignment": "middle",
           "FontSize": "17"
         }
       ],
       "SupportedInMultiActions": false,
-      "Tooltip": "Test message",
+      "Tooltip": "Send Chat Message",
       "UUID": "uk.lum.altstreamdeck.sendchat",
-      "PropertyInspectorPath": "PropertyInspector/AltStream/Index.html"
+      "PropertyInspectorPath": "PropertyInspector/SendChat.html"
+    },
+    {
+      "Icon": "Images/icon",
+      "Name": "Set Game",
+      "States": [
+        {
+          "Image": "Images/AltStreamLogo.png",
+          "TitleAlignment": "middle",
+          "FontSize": "17"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Set stream title and game name",
+      "UUID": "uk.lum.altstreamdeck.setgame",
+      "PropertyInspectorPath": "PropertyInspector/SetGame.html"
+    },
+    {
+      "Icon": "Images/icon",
+      "Name": "Shoutout Raider",
+      "States": [
+        {
+          "Image": "Images/AltStreamLogo.png",
+          "TitleAlignment": "middle",
+          "FontSize": "17"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Shoutout the last person who raided your channel",
+      "UUID": "uk.lum.altstreamdeck.shoutoutraider",
+      "PropertyInspectorPath": "PropertyInspector/Defaults.html"
     }
   ],
   "Author": "LumKitty",

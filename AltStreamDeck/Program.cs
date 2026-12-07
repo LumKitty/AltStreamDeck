@@ -14,7 +14,10 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using static AltStreamDeck.Functions;
+using static AltStreamDeck.AltStream;
 using System.IO;
+
+// Feature request discussion: https://discord.com/channels/1542651792603611196/1542651793731752058/1577757459034931383
 
 namespace TestPlugin {
     class Program {
@@ -123,6 +126,9 @@ namespace TestPlugin {
                 if (globalSettings == null) {
                     globalSettings = new JObject();
                 }
+                if (globalSettings.ContainsKey("StreamPwd")) {
+                    AltStreamDeck.AltStream.Password = globalSettings["StreamPwd"].ToString();
+                }
                 if (globalSettings["BotToken"].ToString() != AltStreamDeck.AltStream.BotToken) {
                     AltStreamDeck.AltStream.Connect(globalSettings["BotToken"].ToString());
                 }
@@ -132,42 +138,78 @@ namespace TestPlugin {
 
         private static void Connection_OnDisconnected(object sender, EventArgs e) {
             Log("Received disconnect event");
+            Log(Newtonsoft.Json.JsonConvert.SerializeObject(e));
             disconnectEvent.Set();
         }
 
-        private static void Connection_OnDidReceiveSettings(object sender, StreamDeckEventReceivedEventArgs<DidReceiveSettingsEvent> e) {
+        private static async void Connection_OnDidReceiveSettings(object sender, StreamDeckEventReceivedEventArgs<DidReceiveSettingsEvent> e) {
             try {
-                /*
+                
                 switch (e.Event.Action) {
-                    case "uk.lum.altstreamdeck.sendchat":
-
-                        lock (settings) {
-                            settings[e.Event.Context] = e.Event.Payload.Settings;
-                            if (settings[e.Event.Context] == null) {
-                                settings[e.Event.Context] = new JObject();
-                            }
-                            if (settings[e.Event.Context]["ChatMessage"] == null) {
-                                settings[e.Event.Context]["ChatMessage"] = JValue.CreateString("Hello World");
+                    case "uk.lum.altstreamdeck.setgame":
+                        Log(Newtonsoft.Json.JsonConvert.SerializeObject(e.Event.Payload));
+                        JToken GetGame = "";
+                        if (e.Event.Payload.Settings.TryGetValue("GetGame", out GetGame)) {
+                            if (GetGame.ToString() == "1") {
+                                Log("(Set Game) Getting current game");
+                                AltStreamLib.Api.Models.Live.Game CurrentGame = await AltApiClient.GetCurrentGame("LumKitty");
+                                e.Event.Payload.Settings["GameID"] = 69;
+                                e.Event.Payload.Settings["GetGame"] = "0";
+                                Log($"(Set Game) Setting game to {CurrentGame.Id} ({CurrentGame.Name})");
+                                await connection.SetSettingsAsync(e.Event.Payload.Settings, e.Event.Context);
+                                Log($"(Set Game) Done");
                             }
                         }
                         break;
                 }
-                */
             } catch (Exception Ex) {
                 Log("ERROR: " + Ex.ToString());
             }
         }
 
-        private static void Connection_OnKeyDown(object sender, StreamDeckEventReceivedEventArgs<KeyDownEvent> e) {
+        private static async void Connection_OnKeyDown(object sender, StreamDeckEventReceivedEventArgs<KeyDownEvent> e) {
             try {
                 Log(Newtonsoft.Json.JsonConvert.SerializeObject(e));
                 Log("Checking action value");
                 switch (e.Event.Action) {
                     case "uk.lum.altstreamdeck.sendchat":
-                        Log("Parsing payload");
+                        Log("(Send Chat) Parsing payload");
                         Log(Newtonsoft.Json.JsonConvert.SerializeObject(e.Event.Payload));
                         Log("Sending message");
                         AltStreamDeck.AltStream.SendChatMessage(e.Event.Payload.Settings["ChatMessage"].ToString());
+                        break;
+                    case "uk.lum.altstreamdeck.setgame":
+                        
+                        Log(Newtonsoft.Json.JsonConvert.SerializeObject(e.Event.Payload));
+                        string StreamTitle = e.Event.Payload.Settings["StreamTitle"].ToString();
+                        string GameID      = e.Event.Payload.Settings["GameID"].ToString();
+                        int intGameID;
+                        if (!String.IsNullOrEmpty(StreamTitle)) {
+                            Log($"Setting stream title to {StreamTitle}");
+                            await AltApiClient.ChangeStreamTitleAsync(StreamTitle); 
+                        }
+                        if (!String.IsNullOrEmpty(GameID) && int.TryParse(GameID, out intGameID)) {
+                            bool Adult = false;
+                            bool AI = false;
+                            bool AITools = false;
+
+                            bool.TryParse(e.Event.Payload.Settings["Adult"].ToString(),   out Adult);
+                            bool.TryParse(e.Event.Payload.Settings["AI"].ToString(),      out AI);
+                            bool.TryParse(e.Event.Payload.Settings["AITools"].ToString(), out AITools);
+
+                            Log($"Setting Game to {intGameID} (Adult:{Adult}, AI:{AI}, Tools {AITools})");
+                            AltStreamLib.Api.Models.Auth.RequestResponse Result = await AltApiClient.ChangeStreamGameAsync(intGameID, Adult, AI, null, AITools);
+                            Log(Newtonsoft.Json.JsonConvert.SerializeObject(Result));
+                        }
+                        Log("Done");
+                        break;
+                    case "uk.lum.altstreamdeck.shoutoutraider":
+                        if (!String.IsNullOrEmpty(LastRaider)) {
+                            Log($"Shouting out: {LastRaider}");
+                            await AltApiClient.SendShoutoutAsync(ChannelName, LastRaider);
+                        } else {
+                            Log("No-one has raided yet");
+                        }
                         break;
                 }
             } catch (Exception Ex) {

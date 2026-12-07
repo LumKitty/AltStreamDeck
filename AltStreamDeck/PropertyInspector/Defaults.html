@@ -6,17 +6,25 @@
     <meta name=apple-mobile-web-app-capable content=yes>
     <meta name=apple-mobile-web-app-status-bar-style content=black>
     <title>AltStreamDeck</title>
-    <link rel="stylesheet" href="../sdpi.css">
+    <link rel="stylesheet" href="sdpi.css">
 </head>
 <body>
     <div class="sdpi-item">
-        <div class="sdpi-item-label">Chat Message</div>
-        <input class="sdpi-item-value" id="ChatMessage" value="" placeholder="Hello World" oninput="updateSettings()">
+        <div class="sdpi-heading">Global Settings</div>
     </div>
 
     <div class="sdpi-item">
         <div class="sdpi-item-label">Bot Token</div>
         <input type="password" class="sdpi-item-value" id="BotToken" value="" placeholder="" oninput="updateGlobalSettings()">
+    </div>
+
+    <div class="sdpi-item">
+        <div class="sdpi-item-label">Password</div>
+        <input type="password" class="sdpi-item-value" id="StreamPwd" value="" placeholder="" oninput="updateGlobalSettings()">
+    </div>
+
+    <div class="sdpi-item">
+        <div class="body">Known bug: Bot Token and Password must be set at the same time. If you set one, please re-set the other, otherwise the other will be lost</div>
     </div>
 
     <script src="Index.js"></script>

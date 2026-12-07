@@ -39,35 +39,23 @@ function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, 
     };
 }
 
-function refreshSettings(settings) {
-    var ChatMessage = document.getElementById('ChatMessage');
-    if (settings) {
-        ChatMessage.value = settings.ChatMessage;
-    }
-    ChatMessage.disabled = false;
-}
-
-function updateSettings() {
-    var ChatMessage = document.getElementById('ChatMessage');
-
-    var setSettings = {};
-    setSettings.event = 'setSettings';
-    setSettings.context = uuid;
-    setSettings.payload = {};
-    setSettings.payload.ChatMessage = ChatMessage.value;
-
-    websocket.send(JSON.stringify(setSettings));
-}
-
 function updateGlobalSettings() {
-    var BotToken = document.getElementById('BotToken');
-
     var setGlobalSettings = {};
     setGlobalSettings.event = 'setGlobalSettings';
     setGlobalSettings.context = uuid;
     setGlobalSettings.payload = {};
-    setGlobalSettings.payload.BotToken = BotToken.value;
+    setGlobalSettings.payload.BotToken = document.getElementById('BotToken').value;
+    setGlobalSettings.payload.StreamPwd = document.getElementById('StreamPwd').value;
+    websocket.send(JSON.stringify(setGlobalSettings));
+}
 
+function updateGlobalSettingsPassword() {
+    var setGlobalSettings = {};
+    setGlobalSettings.event = 'setGlobalSettings';
+    setGlobalSettings.context = uuid;
+    setGlobalSettings.payload = {};
+    setGlobalSettings.payload.Password = null;
+    setGlobalSettings.payload.StreamPwd = document.getElementById('StreamPwd').value;
     websocket.send(JSON.stringify(setGlobalSettings));
 }
 

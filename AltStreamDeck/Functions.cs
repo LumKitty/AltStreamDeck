@@ -12,7 +12,8 @@ namespace AltStreamDeck {
         internal static string LogFileName = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "AltStreamDeck.log");
 
         internal static void Log(string Message) {
-            if (!String.IsNullOrEmpty(AltStream.BotToken)) { Message = Message.Replace(AltStream.BotToken, "**************"); }
+            if (!String.IsNullOrEmpty(AltStream.BotToken)) { Message = Message.Replace(AltStream.BotToken, "******BOT" + AltStream.BotToken.Length.ToString()+"******"); }
+            if (!String.IsNullOrEmpty(AltStream.Password)) { Message = Message.Replace(AltStream.Password, "******STR" + AltStream.Password.Length.ToString()+"******"); }
             File.AppendAllText(LogFileName, Message+"\n");
             Console.WriteLine(Message);
             System.Diagnostics.Debug.WriteLine(Message);
