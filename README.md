@@ -14,4 +14,6 @@ Setup:
 1) Generate a bot token at: https://altstream.online/YOURNAME/settings?tab=bot
 2) Add a button, such as Send Chat
 3) Paste in the Bot Token
-4) Paste in your streamer password 
+4) (Optional) Paste in your streamer password 
+
+If you don't want to give your password (or your password fails) it will run in Bot-only mode and some features will not work (currently set game/title) but the rest will work just fine. It is not required to give your streamer password 
