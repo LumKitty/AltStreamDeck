@@ -6,6 +6,9 @@ Early alpha. Current features:
 - Send chat message
 - Shoutout last raider
 
+More features will be added once we have the basics down, by which I mean it's actually working for all users.
+Please request features either on [GitHub](https://github.com/LumKitty/AltStreamDeck/issues) (preferred) or the [thread on the AltStream Discord](https://discord.com/channels/1542651792603611196/1579254814917922846) (might get lost in support chatter)
+
 Installation:
 1) Unzip it to %APPDATA%\Roaming\Elgato\StreamDeck\Plugins\uk.lum.altstreamdeck.sdPlugin
 2) Start the Stream Deck app
