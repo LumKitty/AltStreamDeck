@@ -1,6 +1,10 @@
 ## AltStream support for Elgato stream deck
 
-All it can do for now is send pre-made chat messages and set the stream title/game. Hit me up with feature requests please!
+Early alpha. Current features:
+- Set Game (and tags)
+- Set Stream Title
+- Send chat message
+- Shoutout last raider
 
 Installation:
 1) Unzip it to %APPDATA%\Roaming\Elgato\StreamDeck\Plugins\uk.lum.altstreamdeck.sdPlugin
@@ -10,6 +14,6 @@ Setup:
 1) Generate a bot token at: https://altstream.online/YOURNAME/settings?tab=bot
 2) Add a button, such as Send Chat
 3) Paste in the Bot Token
-4) Paste in your streamer password 
+4) (Optional) Paste in your streamer password 
 
-Known bug: You need to paste in both token and password at the same time. If you only paste in one, the other will get wiped
+If you don't want to give your password (or your password fails) it will run in Bot-only mode and some features will not work (currently set game/title) but the rest will work just fine. It is not required to give your streamer password 
