@@ -19,4 +19,13 @@ Setup:
 3) Paste in the Bot Token
 4) (Optional) Paste in your streamer password 
 
-If you don't want to give your password (or your password fails) it will run in Bot-only mode and some features will not work (currently set game/title) but the rest will work just fine. It is not required to give your streamer password 
+FAQ:
+### Why do you ask for my streamer account password?
+Some AltStream API functions need a stream key to work, we retrieve this using username and password  
+If you don't want to give your password (or your password fails) it will run in Bot-only mode and some features will not work (currently set game/title) but the rest will work just fine. **It is not required to give your streamer password**
+
+### It doesn't start, or something is wrong
+Please open an issue, or ping me in the thread on the AltStream discord.  
+Ensure you include the following log files:  
+%APPDATA%\Roaming\Elgato\StreamDeck\logs\uk.lum.altstreamdeck0.log  
+%APPDATA%\Roaming\Elgato\StreamDeck\logs\StreamDeck.log  
