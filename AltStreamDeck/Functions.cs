@@ -21,13 +21,13 @@ namespace AltStreamDeck {
         internal static void Log(string Message) {
             if (!String.IsNullOrEmpty(AltStream.BotToken)) { Message = Message.Replace(AltStream.BotToken, "******BOT" + AltStream.BotToken.Length.ToString()+"******"); }
             if (!String.IsNullOrEmpty(AltStream.Password)) { Message = Message.Replace(AltStream.Password, "******STR" + AltStream.Password.Length.ToString()+"******"); }
-            File.AppendAllText(LogFileName, Message+"\n");
+            //File.AppendAllText(LogFileName, Message+"\n");
             Console.WriteLine(Message);
             System.Diagnostics.Debug.WriteLine(Message);
         }
 
         internal static void LogInit() {
-            File.WriteAllText(LogFileName, "AltStreamDeck started\n");
+            //File.WriteAllText(LogFileName, "AltStreamDeck started\n");
             logger = new AltStreamLib.Logging.Logger();
             logger.OnLog += Logger_OnLog;
         }

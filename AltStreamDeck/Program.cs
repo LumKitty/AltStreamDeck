@@ -56,8 +56,9 @@ namespace AltStreamDeck {
             try {
                 LogInit();
                 foreach (string arg in args) {
-                    Log(arg);
+                    Console.Write(arg+' ');
                 }
+                Console.WriteLine();
 
                 for (int count = 0; count < args.Length; count++) {
                     if (args[count].StartsWith("-") && !args[count].StartsWith("--")) {
