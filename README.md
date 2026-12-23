@@ -29,3 +29,6 @@ Please open an issue, or ping me in the thread on the AltStream discord.
 Ensure you include the following log files:  
 %APPDATA%\Roaming\Elgato\StreamDeck\logs\uk.lum.altstreamdeck0.log  
 %APPDATA%\Roaming\Elgato\StreamDeck\logs\StreamDeck.log  
+
+## Libraries used:
+[StreamDeck Client CSharp](https://github.com/TyrenDe/streamdeck-client-csharp) by [Shane DeSeranno](https://github.com/TyrenDe)
